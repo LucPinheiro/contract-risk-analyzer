@@ -1,0 +1,30 @@
+name: contract-risk-analyzer
+
+services:
+  api:
+    build: .
+    ports:
+      # Puerto del host configurable (API_PORT en .env o en la terminal); dentro del contenedor siempre 8000.
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped
+    environment:
+      # Por defecto usa el Ollama que corre en el host (fuera del contenedor).
+      APP_MODE: ${APP_MODE:-ollama}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  ui:
+    build: ./ui
+    ports:
+      # Puerto del host configurable (UI_PORT); dentro del contenedor siempre 8501.
+      - "${UI_PORT:-8501}:8501"
+    restart: unless-stopped
+    environment:
+      # La UI llega a la API por la red interna de Compose, no por el puerto del host.
+      API_URL: http://api:8000
+      API_TIMEOUT_SECONDS: ${API_TIMEOUT_SECONDS:-180}
+    depends_on:
+      api:
+        condition: service_healthy

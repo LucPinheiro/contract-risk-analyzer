@@ -1,0 +1,3 @@
+streamlit>=1.50
+httpx
+fpdf2>=2.7

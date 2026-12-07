@@ -1,0 +1,27 @@
+# Tema de la interfaz: banca corporativa genérica (azul marino), sin marcas de ninguna entidad.
+
+[theme]
+base = "light"
+primaryColor = "#1D5FA8"
+backgroundColor = "#F3F5F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#10223F"
+linkColor = "#1D5FA8"
+borderColor = "#D9E0EA"
+showWidgetBorder = true
+showSidebarBorder = false
+baseRadius = "6px"
+buttonRadius = "6px"
+
+[theme.sidebar]
+backgroundColor = "#0B1F3A"
+secondaryBackgroundColor = "#14305A"
+textColor = "#E6ECF5"
+primaryColor = "#7DB7F5"
+borderColor = "#24426B"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

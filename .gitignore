@@ -1,0 +1,19 @@
+# Entorno y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secretos: solo se versiona la plantilla
+.env
+.env.*
+!.env.example
+
+# Configuración local de Claude Code (la compartida, .claude/commands, sí se versiona)
+.claude/settings.local.json
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

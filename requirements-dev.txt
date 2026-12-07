@@ -1,0 +1,4 @@
+# Dependencias para desarrollo y tests: la API más lo que necesitan los tests de la UI.
+# La imagen Docker de la API solo instala requirements.txt.
+-r requirements.txt
+fpdf2>=2.7

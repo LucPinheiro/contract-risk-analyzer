@@ -1,0 +1,25 @@
+# Entorno local y cachés
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secretos: la configuración entra por variables de entorno (docker-compose.yml)
+.env
+.env.*
+!.env.example
+
+# No necesarios en la imagen de la API (la UI tiene su propia imagen en ui/)
+ui/
+tests/
+docs/
+pytest.ini
+*.md
+.git/
+.gitignore
+.claude/
+.vscode/
+.idea/
+Dockerfile
+docker-compose.yml
+.dockerignore
